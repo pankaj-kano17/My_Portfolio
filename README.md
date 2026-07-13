@@ -14,10 +14,3 @@ Live site: https://pankajcodes.vercel.app/
 - Working contact form (Formspree)
 - Projects showcase
 
-## Run Locally
-```bash
-git clone https://github.com/yourusername/portfolio.git
-cd portfolio
-npm install
-npm run dev
-```
