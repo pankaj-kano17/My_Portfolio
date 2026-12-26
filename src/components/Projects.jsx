@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import bankishImg from "../assets/bankish.png";
 import campusConnectImg from "../assets/campusconnect.png";
 import wasteZeroImg from "../assets/wastezero.png";
@@ -30,175 +33,126 @@ const PROJECTS = [
 ];
 
 export default function Projects() {
+  const [index, setIndex] = useState(0);
+  const p = PROJECTS[index];
+
   return (
     <section id="projects" className="section">
       <div className="wrap">
-        <p className="path-label">/projects</p>
-        <h2>Things I've shipped</h2>
-        <div style={styles.grid}>
-          {PROJECTS.map((p) => (
-            <div key={p.name} className="proj-card" style={styles.card}>
-              <div className="proj-thumb" style={styles.thumbWrap}>
-                <img
-                  src={p.image}
-                  alt={`${p.name} preview`}
-                  style={styles.thumb}
-                />
-              </div>
-              <div style={styles.body}>
-                <h3 style={styles.cardTitle}>{p.name}</h3>
-                <p style={styles.cardDesc}>{p.desc}</p>
-                <div style={styles.tagRow}>
-                  {p.tags.map((t) => (
-                    <span key={t} style={styles.tag}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div style={styles.linkRow}>
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={styles.link}
-                  >
-                    <GithubIcon /> code
-                  </a>
-                  <span style={styles.dot}>·</span>
-                  <a
-                    href={p.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={styles.link}
-                  >
-                    <ExternalIcon /> live demo
-                  </a>
-                </div>
+        <h2>Things I’ve built</h2>
+
+        <div style={styles.tabs}>
+          {PROJECTS.map((item, i) => (
+            <button
+              key={item.name}
+              onClick={() => setIndex(i)}
+              aria-pressed={i === index}
+              style={{
+                ...styles.tab,
+                background: i === index ? "var(--ink)" : "transparent",
+                color: i === index ? "var(--bg)" : "var(--ink)",
+              }}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+
+        <div style={styles.window}>
+          <div style={styles.bar}>
+            <span style={styles.circle} />
+            <span style={styles.circle} />
+            <span style={styles.circle} />
+            <span style={styles.address}>{new URL(p.demo).hostname}</span>
+          </div>
+
+          <div className="proj-pane">
+            <img
+              src={p.image}
+              alt={`${p.name} screenshot`}
+              style={styles.thumb}
+            />
+            <div>
+              <h3 style={styles.title}>{p.name}</h3>
+              <p style={styles.desc}>{p.desc}</p>
+              <p style={styles.tags}>{p.tags.join(", ")}</p>
+              <div style={styles.links}>
+                <a
+                  href={p.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-primary"
+                  style={styles.btn}
+                >
+                  <ExternalLink size={16} /> Live demo
+                </a>
+
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={styles.code}
+                >
+                  <FaGithub size={17} /> Code
+                </a>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function GithubIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="currentColor"
-      style={{ marginRight: 5 }}
-    >
-      <path
-        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-        -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07
-        -1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
-        0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-        .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.5
-        0 1.08-.01 1.95-.01 2.22 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-      />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg
-      width="13"
-      height="13"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      style={{ marginRight: 5 }}
-    >
-      <path
-        d="M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 2h5v5M14 2 7 9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 const styles = {
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-    gap: 18,
-  },
-  card: {
-    display: "flex",
-    flexDirection: "column",
-    background: "var(--bg-raised)",
+  tabs: { display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 20 },
+  tab: {
     border: "1px solid var(--border)",
-    borderRadius: 10,
+    borderRadius: 999,
+    padding: "9px 18px",
+    font: "500 15px var(--font-body)",
+    cursor: "pointer",
+  },
+  window: {
+    border: "1px solid var(--border)",
+    borderRadius: 14,
     overflow: "hidden",
-    transition: "border-color 0.15s ease, transform 0.15s ease",
+    background: "var(--bg-raised)",
   },
-  thumbWrap: {
-    overflow: "hidden",
-    aspectRatio: "16 / 9",
-    borderBottom: "1px solid var(--border)",
-  },
-  thumb: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    display: "block",
-    transition: "transform 0.25s ease",
-  },
-  body: {
-    padding: "18px 20px 20px",
-    display: "flex",
-    flexDirection: "column",
-    flex: 1,
-  },
-  cardTitle: {
-    fontFamily: "var(--font-display)",
-    fontSize: 18,
-    fontWeight: 600,
-    margin: "0 0 8px",
-  },
-  cardDesc: {
-    fontFamily: "var(--font-display)",
-    fontSize: 14.5,
-    lineHeight: 1.55,
-    color: "var(--ink-soft)",
-    margin: 0,
-  },
-  tagRow: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 16 },
-  tag: {
-    fontFamily: "var(--font-mono)",
-    fontSize: 11.5,
-    color: "var(--accent)",
-    background: "var(--accent-soft)",
-    padding: "4px 8px",
-    borderRadius: 5,
-  },
-  linkRow: {
+  bar: {
     display: "flex",
     alignItems: "center",
     gap: 8,
-    marginTop: 18,
-    paddingTop: 14,
-    borderTop: "1px solid var(--border)",
+    padding: "12px 16px",
+    borderBottom: "1px solid var(--border)",
   },
-  link: {
-    display: "flex",
+  circle: {
+    width: 10,
+    height: 10,
+    borderRadius: "50%",
+    background: "var(--border)",
+  },
+  address: { margin: "0 auto", fontSize: 13, color: "var(--muted)" },
+  thumb: {
+    width: "100%",
+    display: "block",
+    borderRadius: 8,
+    border: "1px solid var(--border)",
+  },
+  title: { fontSize: 24, margin: "0 0 10px" },
+  desc: { color: "var(--ink-soft)", lineHeight: 1.6, margin: "0 0 14px" },
+  tags: { fontSize: 14, color: "var(--muted)", margin: "0 0 20px" },
+  links: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18 },
+  btn: {
+    display: "inline-flex",
     alignItems: "center",
-    fontFamily: "var(--font-mono)",
-    fontSize: 12.5,
-    color: "var(--ink-soft)",
+    padding: "10px 18px",
+    fontSize: 14,
   },
-  dot: { color: "var(--border)" },
+  code: {
+    display: "inline-flex",
+    alignItems: "center",
+    fontSize: 14,
+    fontWeight: 500,
+  },
 };

@@ -70,15 +70,35 @@ export default function Contact() {
   // ── default: show the form ──
   return (
     <section id="contact" className="section">
-      <div className="wrap">
-        <p className="path-label">/contact</p>
-        <h2>Let's talk</h2>
-        <p style={styles.lead}>
-          Have a project in mind or just want to say hi? My inbox is open.
-        </p>
+      <div className="wrap" style={styles.layout}>
+        <div style={styles.intro}>
+          <h2>Let’s talk</h2>
+          <p style={styles.lead}>
+            I’m looking for my first frontend developer role. If you’re hiring,
+            I’d like to hear from you.
+          </p>
+          <div style={styles.socials}>
+            <a href="mailto:itsaboutpankaj@gmail.com">
+              itsaboutpankaj@gmail.com
+            </a>
+            <a
+              href="https://github.com/pankaj-kano17"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pankaj-kumar-kanojia-98514a258/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
 
         <form onSubmit={handleSubmit} style={styles.form}>
-          {/* Name field */}
           <div style={styles.field}>
             <label style={styles.label} htmlFor="name">
               Name
@@ -93,8 +113,6 @@ export default function Contact() {
               required
             />
           </div>
-
-          {/* Email field */}
           <div style={styles.field}>
             <label style={styles.label} htmlFor="email">
               Email
@@ -110,161 +128,81 @@ export default function Contact() {
               required
             />
           </div>
-
-          {/* Message field */}
           <div style={styles.field}>
             <label style={styles.label} htmlFor="message">
               Message
             </label>
             <textarea
-              style={{ ...styles.input, height: 120, resize: "vertical" }}
+              style={{ ...styles.input, height: 130, resize: "vertical" }}
               id="message"
               name="message"
               value={form.message}
               onChange={handleChange}
-              placeholder="What's on your mind?"
+              placeholder="What’s on your mind?"
               required
             />
           </div>
 
-          {/* Error message — only shows if error is true */}
           {error && (
             <p style={styles.errorText}>
-              Something went wrong. Try emailing me directly at{" "}
-              <a href="mailto:itsaboutpankaj@gmail.com">hello@pankaj</a>
+              Your message wasn’t sent. Email me at{" "}
+              <a href="mailto:itsaboutpankaj@gmail.com">
+                itsaboutpankaj@gmail.com
+              </a>
             </p>
           )}
 
-          {/* Submit button — shows "sending..." while loading */}
           <button
             type="submit"
-            style={{
-              ...styles.submit,
-              opacity: loading ? 0.6 : 1,
-              cursor: loading ? "not-allowed" : "pointer",
-            }}
+            className="btn-primary"
             disabled={loading}
+            style={{ ...styles.submit, opacity: loading ? 0.6 : 1 }}
           >
-            {loading ? "sending..." : "send message"}
+            {loading ? "Sending..." : "Send message"}
           </button>
         </form>
-
-        {/* Social links
-        <div style={styles.socials}>
-          <a href="mailto:itsaboutpankaj@gmail.com">hello@pankaj</a>
-          <span style={styles.dot}>·</span>
-          <a
-            href="https://github.com/pankaj-kano17"
-            target="_blank"
-            rel="noreferrer"
-          >
-            github
-          </a>
-          <span style={styles.dot}>·</span>
-          <a
-            href="https://www.linkedin.com/in/pankaj-kumar-kanojia-98514a258/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            linkedin
-          </a>
-        </div> */}
       </div>
     </section>
   );
 }
 
 const styles = {
+  layout: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 40,
+    alignItems: "flex-start",
+  },
+  intro: { flex: "1 1 280px" },
   lead: {
-    fontFamily: "var(--font-display)",
-    fontSize: 15.5,
-    color: "var(--ink-soft)",
-    margin: "-24px 0 32px",
-  },
-  form: {
-    fontFamily: "var(--font-display)",
-    display: "flex",
-    flexDirection: "column",
-    gap: 18,
-    maxWidth: 480,
-  },
-  field: {
-    fontFamily: "var(--font-display)",
-    display: "flex",
-    flexDirection: "column",
-    gap: 6,
-  },
-  label: {
-    fontFamily: "var(--font-display)",
-    fontSize: 12.5,
+    fontSize: 18,
+    lineHeight: 1.6,
     color: "var(--muted)",
+    margin: "-16px 0 28px",
   },
-  input: {
-    fontFamily: "var(--font-display)",
-    fontSize: 15,
-    padding: "10px 12px",
-    border: "1px solid var(--border)",
-    borderRadius: 6,
-    background: "var(--bg-raised)",
-    color: "var(--ink)",
-    outline: "none",
-  },
-  errorText: {
-    fontSize: 14,
-    color: "#cc0000",
-    margin: 0,
-  },
-  submit: {
-    alignSelf: "flex-start",
-    fontFamily: "var(--font-display)",
-    fontSize: 14,
-    background: "var(--ink)",
-    color: "var(--bg)",
-    padding: "12px 22px",
-    borderRadius: 6,
-    border: "none",
-    marginTop: 4,
-  },
-  successBox: {
-    fontFamily: "var(--font-display)",
+  socials: {
     display: "flex",
     flexDirection: "column",
     gap: 12,
-    maxWidth: 400,
-    padding: "28px 24px",
+    fontWeight: 500,
+  },
+  form: {
+    flex: "1 1 360px",
+    display: "flex",
+    flexDirection: "column",
+    gap: 18,
+    padding: 24,
     border: "1px solid var(--border)",
-    borderRadius: 10,
+    borderRadius: 14,
     background: "var(--bg-raised)",
   },
-  successEmoji: {
-    fontSize: 22,
-    color: "var(--ink)",
-    fontFamily: "var(--font-mono)",
-  },
-  successText: {
-    fontSize: 15.5,
-    color: "var(--ink-soft)",
-    margin: 0,
-  },
-  resetBtn: {
-    alignSelf: "flex-start",
-    fontFamily: "var(--font-mono)",
-    fontSize: 13,
-    background: "none",
+  input: {
+    font: "400 15px var(--font-body)",
+    padding: "12px 14px",
     border: "1px solid var(--border)",
-    borderRadius: 6,
-    padding: "8px 14px",
-    cursor: "pointer",
+    borderRadius: 8,
+    background: "var(--bg)",
     color: "var(--ink)",
   },
-  // socials: {
-  //   display: "flex",
-  //   alignItems: "center",
-  //   gap: 10,
-  //   marginTop: 44,
-  //   fontFamily: "var(--font-mono)",
-  //   fontSize: 13.5,
-  //   color: "var(--ink-soft)",
-  // },
-  // dot: { color: "var(--border)" },
+  submit: { alignSelf: "flex-start" },
 };

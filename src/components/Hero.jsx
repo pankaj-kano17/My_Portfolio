@@ -1,30 +1,72 @@
+import { useState, useEffect } from "react";
+
+const ROLES = ["Full stack developer", "Software developer"];
+
+function TypingRole() {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const [role, setRole] = useState(0);
+  const [length, setLength] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const word = ROLES[role];
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const full = !deleting && length === word.length;
+    const delay = full ? 1600 : deleting ? 40 : 80;
+
+    const timer = setTimeout(() => {
+      if (full) setDeleting(true);
+      else if (deleting && length === 0) {
+        setDeleting(false);
+        setRole((role + 1) % ROLES.length);
+      } else setLength(length + (deleting ? -1 : 1));
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [length, deleting, role, word, reduceMotion]);
+
+  if (reduceMotion) return <span style={{ display: "block" }}>{ROLES[0]}</span>;
+
+  return (
+    <span style={{ display: "block", whiteSpace: "nowrap" }} aria-hidden="true">
+      {word.slice(0, length) || "\u200B"}
+      <span className="cursor" />
+    </span>
+  );
+}
+
 export default function Hero() {
   return (
-    <section id="hero" style={styles.section}>
-      {/* "Hi, my name is" */}
-      <p style={styles.greeting}>Hi, my name is</p>
+    <section id="hero" className="wrap" style={styles.section}>
+      <p style={styles.greeting}>Hi, I’m Pankaj Kumar</p>
 
-      {/* Big name */}
-      <h1 style={styles.name}>Pankaj.</h1>
+      <h1
+        style={styles.title}
+        aria-label="Full stack and software developer who builds React apps"
+      >
+        <TypingRole />
+        who builds React apps
+      </h1>
 
-      {/* Subtitle line — muted, large */}
-      <h2 style={styles.subtitle}>I build things for the web.</h2>
-
-      {/* Short description paragraph */}
       <p style={styles.desc}>
-        I'm a frontend developer focused on building responsive, accessible web
-        apps with React - writing clean code and caring about the details that
-        make an interface feel right.
+        I build{" "}
+        <span style={styles.strong}>responsive, accessible web apps</span>, from
+        event registration to waste-donation platforms. I’m looking for my first
+        developer role.
       </p>
 
-      {/* Icon-only social buttons */}
-      <div style={styles.iconRow}>
+      <div style={styles.actions}>
+        <a href="#projects" className="btn-primary">
+          View projects
+        </a>
         <a
           href="https://www.linkedin.com/in/pankaj-kumar-kanojia-98514a258/"
           target="_blank"
           rel="noreferrer"
           style={styles.iconBtn}
-          title="LinkedIn"
+          aria-label="LinkedIn"
         >
           <LinkedinIcon />
         </a>
@@ -33,31 +75,15 @@ export default function Hero() {
           target="_blank"
           rel="noreferrer"
           style={styles.iconBtn}
-          title="GitHub"
+          aria-label="GitHub"
         >
           <GithubIcon />
         </a>
-        {/* <a
-          href="mailto:itsaboutpankaj@gmail.com"
-          style={styles.iconBtn}
-          title="Email"
-        >
-          <MailIcon />
-        </a> */}
-        {/* <a
-          href="/resume.pdf"
-          download
-          style={styles.iconBtn}
-          title="Download Resume"
-        >
-          <ResumeIcon />
-        </a> */}
       </div>
     </section>
   );
 }
 
-/* ── Icons ── */
 function LinkedinIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -74,102 +100,39 @@ function GithubIcon() {
   );
 }
 
-// function MailIcon() {
-//   return (
-//     <svg
-//       width="20"
-//       height="20"
-//       viewBox="0 0 24 24"
-//       fill="none"
-//       stroke="currentColor"
-//       strokeWidth="1.8"
-//     >
-//       <rect x="2" y="4" width="20" height="16" rx="2" />
-//       <path d="M2 7l10 7 10-7" strokeLinecap="round" />
-//     </svg>
-//   );
-// }
-
-// function ResumeIcon() {
-//   return (
-//     <svg
-//       width="20"
-//       height="20"
-//       viewBox="0 0 24 24"
-//       fill="none"
-//       stroke="currentColor"
-//       strokeWidth="1.8"
-//     >
-//       <path
-//         d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-//         strokeLinecap="round"
-//         strokeLinejoin="round"
-//       />
-//       <path
-//         d="M14 2v6h6M16 13H8M16 17H8M10 9H8"
-//         strokeLinecap="round"
-//         strokeLinejoin="round"
-//       />
-//     </svg>
-//   );
-// }
-
-/* ── Styles ── */
 const styles = {
-  section: {
-    minHeight: "92vh",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    textAlign: "center",
-    padding: "0 28px",
-  },
+  section: { paddingTop: "clamp(56px, 10vw, 112px)", paddingBottom: 72 },
   greeting: {
-    fontFamily: "var(--font-mono)",
     fontSize: 16,
+    fontWeight: 500,
     color: "var(--muted)",
-    margin: "0 0 12px",
-    letterSpacing: "0.02em",
+    margin: "0 0 16px",
   },
-  name: {
-    fontFamily: "var(--font-display)",
-    fontSize: "clamp(64px, 12vw, 110px)",
-    fontWeight: 700,
-    margin: "0 0 10px",
-    color: "var(--ink)",
-    lineHeight: 1.05,
-    letterSpacing: "-2px",
-  },
-  subtitle: {
-    fontFamily: "var(--font-display)",
-    fontSize: "clamp(28px, 5vw, 52px)",
+  title: {
+    fontSize: "clamp(32px, 7vw, 76px)",
     fontWeight: 600,
-    color: "var(--ink-soft)",
+    lineHeight: 1.08,
+    letterSpacing: "-0.045em",
+    maxWidth: 780,
     margin: "0 0 28px",
-    letterSpacing: "-1px",
   },
   desc: {
-    fontFamily: "var(--font-body)",
-    fontSize: 17,
-    lineHeight: 1.7,
+    fontSize: "clamp(18px, 2.5vw, 23px)",
+    lineHeight: 1.6,
     color: "var(--muted)",
-    maxWidth: 520,
-    margin: "0 0 44px",
+    maxWidth: 660,
+    margin: "0 0 36px",
   },
-  iconRow: {
-    display: "flex",
-    gap: 14,
-  },
+  strong: { color: "var(--ink)" },
+  actions: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 },
   iconBtn: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: 48,
-    height: 48,
-    borderRadius: 10,
+    width: 50,
+    height: 50,
+    borderRadius: "50%",
     border: "1px solid var(--border)",
-    background: "var(--bg-raised)",
-    color: "var(--ink-soft)",
+    color: "var(--ink)",
   },
 };

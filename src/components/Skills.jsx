@@ -1,14 +1,14 @@
 const GROUPS = [
   {
     label: "Languages",
-    items: ["C++", "JavaScript", "TypeScript", "Python", "SQL", "HTML", "CSS"],
+    items: ["JavaScript", "TypeScript", "C++", "Python", "SQL", "HTML", "CSS"],
   },
   {
-    label: "Frameworks",
-    items: ["React"],
+    label: "Frameworks and data",
+    items: ["React", "Node.js", "Tailwind CSS", "MongoDB", "WebSockets"],
   },
   {
-    label: "Tooling",
+    label: "Tools",
     items: ["Vite", "Git", "GitHub", "VS Code", "Postman"],
   },
 ];
@@ -17,12 +17,11 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="wrap">
-        <p className="path-label">/skills</p>
         <h2>What I work with</h2>
         <div style={styles.grid}>
           {GROUPS.map((g) => (
-            <div key={g.label}>
-              <p style={styles.groupLabel}>{g.label}</p>
+            <div key={g.label} style={styles.card}>
+              <h3 style={styles.groupLabel}>{g.label}</h3>
               <ul style={styles.list}>
                 {g.items.map((item) => (
                   <li key={item} style={styles.item}>
@@ -37,26 +36,31 @@ export default function Skills() {
     </section>
   );
 }
-
 const styles = {
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-    gap: 28,
+    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+    gap: 16,
   },
-  groupLabel: {
-    fontFamily: "var(--font-mono)",
-    fontSize: 12.5,
-    color: "var(--muted)",
-    textTransform: "uppercase",
-    letterSpacing: "0.06em",
-    margin: "0 0 12px",
+  card: {
+    border: "1px solid var(--border)",
+    borderRadius: 14,
+    background: "var(--bg-raised)",
+    padding: 24,
   },
-  list: { listStyle: "none", margin: 0, padding: 0 },
+  groupLabel: { fontSize: 18, fontWeight: 600, margin: "0 0 16px" },
+  list: {
+    listStyle: "none",
+    margin: 0,
+    padding: 0,
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 8,
+  },
   item: {
-    fontFamily: "var(--font-display)",
-    fontSize: 15,
-    padding: "6px 0",
-    borderBottom: "1px solid var(--border)",
+    fontSize: 14,
+    padding: "6px 12px",
+    borderRadius: 999,
+    border: "1px solid var(--border)",
   },
 };

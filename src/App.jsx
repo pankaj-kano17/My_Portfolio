@@ -1,57 +1,59 @@
-import { useState, useEffect } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Projects from "./components/Projects";
-import Skills from "./components/Skills";
 import Experience from "./components/Experience";
+import About from "./components/About";
+import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 
 export default function App() {
-  const [theme, setTheme] = useState("dark");
-
-  // whenever theme changes, update the <html> element
-  // this is what makes ALL CSS variables respond correctly
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]); // runs every time theme changes
-
-  function toggleTheme() {
-    if (theme === "light") {
-      setTheme("dark");
-    } else {
-      setTheme("light");
-    }
-  }
-
   return (
-    <div>
-      <Nav theme={theme} onToggleTheme={toggleTheme} />
-      <Hero />
-      <hr
-        style={{
-          border: "none",
-          borderTop: "1px solid var(--border)",
-          margin: "0 28px",
-        }}
-      />
-      <About />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Projects />
+        <Experience />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
       <footer
         style={{
-          textAlign: "center",
-          padding: "32px 0",
-          fontFamily: "var(--font-mono)",
-          fontSize: 12.5,
-          color: "var(--muted)",
           borderTop: "1px solid var(--border)",
+          padding: "32px 0",
+          fontSize: 14,
+          color: "var(--muted)",
         }}
       >
-        built by Pankaj Kumar · {new Date().getFullYear()}
+        <div
+          className="wrap"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 16,
+          }}
+        >
+          <span>© {new Date().getFullYear()} Pankaj Kumar</span>
+          <span style={{ display: "flex", gap: 20 }}>
+            <a
+              href="https://github.com/pankaj-kano17"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pankaj-kumar-kanojia-98514a258/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+          </span>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }

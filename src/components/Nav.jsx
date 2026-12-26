@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 
 const LINKS = [
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -47,25 +47,27 @@ export default function Nav() {
 
   return (
     <header style={styles.header}>
-      <div style={styles.inner} className="wrap">
-        <span style={styles.brand}>~/ Pankaj</span>
+      <div style={styles.inner} className="wrap nav-inner">
+        <a href="#hero" style={styles.brand}>
+          Pankaj Kumar
+        </a>
+
+        <nav style={styles.tabs} className="nav-tabs">
+          {LINKS.filter((l) => l.id !== "contact").map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              style={{
+                ...styles.tab,
+                color: active === l.id ? "var(--ink)" : "var(--muted)",
+              }}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
         <div style={styles.right}>
-          <nav style={styles.tabs}>
-            {LINKS.map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                style={{
-                  ...styles.tab,
-                  color: active === l.id ? "var(--ink)" : "var(--muted)",
-                  borderBottomColor:
-                    active === l.id ? "var(--accent)" : "transparent",
-                }}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -73,6 +75,9 @@ export default function Nav() {
           >
             {theme === "light" ? <MoonIcon /> : <SunIcon />}
           </button>
+          <a href="#contact" className="btn-primary" style={styles.cta}>
+            Contact me
+          </a>
         </div>
       </div>
     </header>
@@ -118,52 +123,28 @@ function SunIcon() {
 }
 
 const styles = {
-  header: {
-    position: "sticky",
-    top: 0,
-    zIndex: 10,
-    background: "var(--bg)",
-    opacity: 0.97,
-    backdropFilter: "blur(6px)",
-    borderBottom: "1px solid var(--border)",
-  },
+  header: { position: "sticky", top: 0, zIndex: 10, background: "var(--bg)" },
   inner: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    height: 60,
+    height: 68,
   },
-  right: {
-    display: "flex",
-    alignItems: "center",
-    gap: 14,
-  },
-  brand: {
-    fontFamily: "var(--font-display)",
-    fontWeight: 600,
-    fontSize: 16,
-  },
-  tabs: {
-    display: "flex",
-    gap: 4,
-    fontFamily: "var(--font-display)",
-    fontSize: 13,
-  },
-  tab: {
-    padding: "20px 10px",
-    borderBottom: "2px solid transparent",
-    transition: "color 0.15s ease",
-  },
+  brand: { fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" },
+  tabs: { display: "flex", gap: 28, fontSize: 15, fontWeight: 500 },
+  tab: { padding: "8px 0", whiteSpace: "nowrap" },
+  right: { display: "flex", alignItems: "center", gap: 10 },
   toggle: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: 32,
-    height: 32,
-    borderRadius: 6,
+    width: 36,
+    height: 36,
+    borderRadius: "50%",
     border: "1px solid var(--border)",
-    background: "var(--bg-raised)",
+    background: "transparent",
     color: "var(--ink)",
     cursor: "pointer",
   },
+  cta: { padding: "8px 18px", fontSize: 14 },
 };
