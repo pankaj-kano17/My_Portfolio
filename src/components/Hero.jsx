@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const ROLES = ["Full stack developer", "Software developer"];
+const ROLES = ["Full Stack Developer", "Software Developer"];
 
 function TypingRole() {
   const reduceMotion = window.matchMedia(
@@ -40,21 +40,20 @@ function TypingRole() {
 export default function Hero() {
   return (
     <section id="hero" className="wrap" style={styles.section}>
-      <p style={styles.greeting}>Hi, I’m Pankaj Kumar</p>
+      <p style={styles.greeting}>Hi, I’m Pankaj Kumar Kanojia</p>
 
       <h1
         style={styles.title}
-        aria-label="Full stack and software developer who builds React apps"
+        aria-label="Full Stack and Software Developer who builds for the web"
       >
         <TypingRole />
-        who builds React apps
+        who builds for the web
       </h1>
 
       <p style={styles.desc}>
-        I build{" "}
-        <span style={styles.strong}>responsive, accessible web apps</span>, from
-        event registration to waste-donation platforms. I’m looking for my first
-        developer role.
+        I work mainly with the <span style={styles.strong}>MERN Stack</span> and
+        enjoy backend development most. Lately, I’ve been experimenting with AI
+        in real-world apps. I’m open to full-time opportunities.
       </p>
 
       <div style={styles.actions}>

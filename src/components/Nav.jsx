@@ -3,13 +3,13 @@ import { useState, useEffect } from "react";
 const LINKS = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
 export default function Nav() {
-  const [active, setActive] = useState("about");
+  const [active, setActive] = useState("");
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -49,7 +49,8 @@ export default function Nav() {
     <header style={styles.header}>
       <div style={styles.inner} className="wrap nav-inner">
         <a href="#hero" style={styles.brand}>
-          Pankaj Kumar
+          Pankaj Kanojia
+          <span style={{ color: "var(--accent, #e4f96a)" }}>.</span>
         </a>
 
         <nav style={styles.tabs} className="nav-tabs">
@@ -57,6 +58,7 @@ export default function Nav() {
             <a
               key={l.id}
               href={`#${l.id}`}
+              className="nav-link"
               style={{
                 ...styles.tab,
                 color: active === l.id ? "var(--ink)" : "var(--muted)",
@@ -132,7 +134,11 @@ const styles = {
   },
   brand: { fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" },
   tabs: { display: "flex", gap: 28, fontSize: 15, fontWeight: 500 },
-  tab: { padding: "8px 0", whiteSpace: "nowrap" },
+  tab: {
+    padding: "8px 0",
+    whiteSpace: "nowrap",
+    transition: "color 0.2s ease",
+  },
   right: { display: "flex", alignItems: "center", gap: 10 },
   toggle: {
     display: "flex",
