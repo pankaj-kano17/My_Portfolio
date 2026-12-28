@@ -142,7 +142,7 @@ a {
     scroll-margin-top: 120px;
   }
 }
-<<<<<<< HEAD =======>>>>>>>e15ccb6c78899ba33b551374c3bc026ce5684418 .proj-pane {
+.proj-pane {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 24px;
