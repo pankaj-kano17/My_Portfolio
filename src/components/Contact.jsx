@@ -56,10 +56,10 @@ export default function Contact() {
           <div style={styles.successBox}>
             <span style={styles.successEmoji}>✓</span>
             <p style={styles.successText}>
-              Message sent — I'll get back to you soon.
+              Message sent - I'll get back to you soon...
             </p>
             <button onClick={() => setSent(false)} style={styles.resetBtn}>
-              send another
+              Send another
             </button>
           </div>
         </div>
@@ -74,28 +74,9 @@ export default function Contact() {
         <div style={styles.intro}>
           <h2>Let’s talk</h2>
           <p style={styles.lead}>
-            I’m looking for my first frontend developer role. If you’re hiring,
+            I’m looking for my first Full-Stack Engineer role. If you’re hiring,
             I’d like to hear from you.
           </p>
-          <div style={styles.socials}>
-            <a href="mailto:itsaboutpankaj@gmail.com">
-              itsaboutpankaj@gmail.com
-            </a>
-            <a
-              href="https://github.com/pankaj-kano17"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pankaj-kumar-kanojia-98514a258/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
-          </div>
         </div>
 
         <form onSubmit={handleSubmit} style={styles.form}>
@@ -169,40 +150,73 @@ export default function Contact() {
 const styles = {
   layout: {
     display: "flex",
-    flexWrap: "wrap",
-    gap: 40,
-    alignItems: "flex-start",
+    flexDirection: "column",
+    gap: 32,
   },
-  intro: { flex: "1 1 280px" },
+  intro: {
+    maxWidth: 520,
+  },
   lead: {
-    fontSize: 18,
+    margin: "12px 0 0",
+    fontSize: 16,
     lineHeight: 1.6,
     color: "var(--muted)",
-    margin: "-16px 0 28px",
-  },
-  socials: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 12,
-    fontWeight: 500,
   },
   form: {
-    flex: "1 1 360px",
     display: "flex",
     flexDirection: "column",
-    gap: 18,
+    gap: 20,
+    maxWidth: 560,
+    width: "100%",
+  },
+  field: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: 500,
+    color: "var(--ink-soft)",
+  },
+  input: {
+    width: "100%",
+    padding: "12px 16px",
+    borderRadius: 8,
+    border: "1px solid var(--border)",
+    background: "var(--bg-raised)",
+    color: "var(--ink)",
+    fontSize: 15,
+    fontFamily: "inherit",
+    outline: "none",
+  },
+  submit: {
+    alignSelf: "flex-start",
+    marginTop: 4,
+  },
+  errorText: {
+    fontSize: 14,
+    color: "#ef4444",
+    margin: 0,
+  },
+  successBox: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: 12,
     padding: 24,
     border: "1px solid var(--border)",
     borderRadius: 14,
     background: "var(--bg-raised)",
   },
-  input: {
-    font: "400 15px var(--font-body)",
-    padding: "12px 14px",
+  successEmoji: { fontSize: 24 },
+  successText: { margin: 0, color: "var(--ink-soft)" },
+  resetBtn: {
+    background: "none",
     border: "1px solid var(--border)",
-    borderRadius: 8,
-    background: "var(--bg)",
+    borderRadius: 999,
+    padding: "8px 16px",
     color: "var(--ink)",
+    cursor: "pointer",
   },
-  submit: { alignSelf: "flex-start" },
 };
