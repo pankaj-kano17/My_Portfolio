@@ -51,7 +51,6 @@ export default function Contact() {
     return (
       <section id="contact" className="section">
         <div className="wrap">
-          <p className="path-label">/contact</p>
           <h2>Let's talk</h2>
           <div style={styles.successBox}>
             <span style={styles.successEmoji}>✓</span>
